@@ -1,0 +1,444 @@
+@import url('https://fonts.googleapis.com/css2?family=Cutive+Mono&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Michroma&display=swap');
+
+:root {
+    --bg-color: #0d0d0d;
+    --text-primary: #f0f0f0;
+    --text-accent: #ccff00; /* Toxic neon yellow */
+    --text-muted: #555555;
+    
+    --font-display: 'Michroma', sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', sans-serif;
+    --font-mono: 'Cutive Mono', monospace;
+    
+    --grid-gap: 2rem;
+    --transition-speed: 0.4s;
+}
+
+/* Reset and Global Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* Custom cursor */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-arabic);
+    line-height: 1.6;
+    overflow-x: hidden; 
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Persistent Noise Filter Overlay - CSS Only */
+.noise {
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    width: 200%;
+    height: 200%;
+    background: transparent url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9999;
+    animation: noiseShift 8s steps(10) infinite;
+}
+
+@keyframes noiseShift {
+    0%, 100% { transform: translate(0,0); }
+    10% { transform: translate(-5%, -5%); }
+    20% { transform: translate(-10%, 5%); }
+    30% { transform: translate(5%, -10%); }
+    40% { transform: translate(-5%, 15%); }
+    50% { transform: translate(-10%, 5%); }
+    60% { transform: translate(15%, 0); }
+    70% { transform: translate(0, 15%); }
+    80% { transform: translate(3%, 3%); }
+    90% { transform: translate(-10%, 10%); }
+}
+
+/* Custom Cursors */
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--text-accent);
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.cursor-ring {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--text-muted);
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+}
+
+.cursor-hovered .cursor-dot {
+    width: 40px;
+    height: 40px;
+    background-color: var(--text-primary);
+    mix-blend-mode: difference;
+}
+.cursor-hovered .cursor-ring {
+    transform: translate(-50%, -50%) scale(1.5);
+    border-color: transparent;
+}
+
+/* Layout Elements */
+.container {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.sys-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid #222;
+    padding-bottom: 1rem;
+    letter-spacing: 2px;
+    font-family: var(--font-mono);
+    margin-bottom: 3rem;
+}
+.sys-header a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.sys-header a:hover {
+    color: var(--text-accent);
+}
+
+.sys-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-top: 1px solid #222;
+    padding-top: 1rem;
+    letter-spacing: 1px;
+    font-family: var(--font-mono);
+    margin-top: auto;
+}
+
+/* Typography & Content */
+.title-display {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+    direction: ltr; /* English name */
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+.section-title {
+    font-size: 1.5rem;
+    border-right: 3px solid var(--text-accent);
+    padding-right: 1rem;
+    margin-bottom: 2rem;
+    display: inline-block;
+}
+
+.mono-data {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    direction: ltr;
+    display: inline-block;
+}
+
+/* Forms & Inputs */
+.brutal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-arabic);
+}
+
+input, select, textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--text-muted);
+    color: var(--text-primary);
+    font-family: var(--font-arabic);
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    transition: border-color 0.3s, background-color 0.3s;
+    outline: none;
+}
+input:focus, select:focus, textarea:focus {
+    border-bottom-color: var(--text-accent);
+    background-color: rgba(204, 255, 0, 0.03);
+}
+
+/* Buttons */
+.brutal-btn {
+    background: transparent;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s;
+    letter-spacing: 2px;
+    display: inline-block;
+    text-align: center;
+    cursor: none;
+    text-decoration: none;
+    direction: ltr; /* Keeping buttons LTR-like vibe even in Arabic */
+}
+
+.brutal-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--text-accent);
+    transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+    z-index: -1;
+}
+
+.brutal-btn:hover {
+    color: var(--bg-color);
+}
+.brutal-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.brutal-btn:disabled {
+    border-color: var(--text-muted);
+    color: var(--text-muted);
+}
+.brutal-btn:disabled::before {
+    display: none;
+}
+
+/* Grid & Cards (Dashboard) */
+.brutal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.brutal-card {
+    border: 1px solid var(--text-muted);
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+.brutal-card:hover {
+    border-color: var(--text-accent);
+}
+.brutal-card::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 20px;
+    height: 20px;
+    border-bottom: 2px solid var(--text-accent);
+    border-right: 2px solid var(--text-accent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.brutal-card:hover::after {
+    opacity: 1;
+}
+
+.brutal-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+.brutal-card p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+/* Data / Report styling */
+.report-box {
+    border: 1px solid #222;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+}
+.report-box::before {
+    content: '[DATA]';
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: var(--bg-color);
+    padding: 0 10px;
+    font-family: var(--font-mono);
+    color: var(--text-accent);
+    font-size: 0.8rem;
+}
+
+/* File Upload */
+.file-upload-box {
+    border: 1px dashed var(--text-muted);
+    padding: 2rem;
+    text-align: center;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+.file-upload-box:hover {
+    border-color: var(--text-accent);
+    background: rgba(204,255,0,0.05);
+}
+
+/* Animations */
+.reveal-stagger {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pulse-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: var(--text-accent);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 10px var(--text-accent);
+    animation: blink 1s step-end infinite;
+    margin-left: 8px;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Status Message */
+.error-msg {
+    color: #ff3333;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    border-right: 2px solid #ff3333;
+    padding-right: 0.5rem;
+}
+.hidden {
+    display: none !important;
+}
+
+/* Glitch Typography */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+}
+
+.glitch-text::before {
+    right: 2px;
+    text-shadow: -2px 0 var(--text-accent);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    right: -2px;
+    text-shadow: -2px 0 red;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(23px, 9999px, 86px, 0); }
+    10% { clip: rect(78px, 9999px, 98px, 0); }
+    20% { clip: rect(100px, 9999px, 5px, 0); }
+    30% { clip: rect(58px, 9999px, 50px, 0); }
+    40% { clip: rect(28px, 9999px, 31px, 0); }
+    50% { clip: rect(59px, 9999px, 49px, 0); }
+    60% { clip: rect(5px, 9999px, 32px, 0); }
+    70% { clip: rect(94px, 9999px, 73px, 0); }
+    80% { clip: rect(14px, 9999px, 11px, 0); }
+    90% { clip: rect(86px, 9999px, 86px, 0); }
+    100% { clip: rect(46px, 9999px, 6px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    10% { clip: rect(79px, 9999px, 85px, 0); }
+    20% { clip: rect(67px, 9999px, 61px, 0); }
+    30% { clip: rect(1px, 9999px, 66px, 0); }
+    40% { clip: rect(23px, 9999px, 98px, 0); }
+    50% { clip: rect(71px, 9999px, 75px, 0); }
+    60% { clip: rect(30px, 9999px, 16px, 0); }
+    70% { clip: rect(41px, 9999px, 62px, 0); }
+    80% { clip: rect(47px, 9999px, 73px, 0); }
+    90% { clip: rect(26px, 9999px, 55px, 0); }
+    100% { clip: rect(38px, 9999px, 49px, 0); }
+}

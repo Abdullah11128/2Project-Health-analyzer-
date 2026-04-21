@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPulse AI - التقرير الطبي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <div class="container" style="max-width: 1000px;">
+        <header class="sys-header reveal-stagger delay-1">
+            <div>
+                <a href="dashboard.html" style="text-decoration: none;">&lt; RETURN_TO_DASHBOARD</a>
+            </div>
+            <div>[ REPORT_VIEWER ]</div>
+            <div>STATUS: <span class="pulse-indicator"></span></div>
+        </header>
+
+        <main class="reveal-stagger delay-2" style="flex-grow: 1;">
+            <div style="border-bottom: 2px solid var(--text-accent); padding-bottom: 1rem; margin-bottom: 3rem;">
+                <h1 class="title-display glitch-text" data-text="ANALYSIS_REPORT" style="font-size: 2.5rem; margin-bottom: 0;">ANALYSIS_REPORT</h1>
+                <p class="mono-data" id="reportDate" style="color: var(--text-accent);">[ AWAITING DATA... ]</p>
+            </div>
+            
+            <div id="reportContent" style="min-height: 50vh; display: flex; flex-direction: column;">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1;">
+                    <div class="abstract-shape" style="width: 50px; height: 50px; border: 1px solid var(--text-accent); animation: rotateShape 2s linear infinite;"></div>
+                    <p class="mono-data" style="margin-top: 1.5rem; font-size: 0.9rem;">> DOWNLOADING_REPORT_DATA...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="sys-footer reveal-stagger delay-3">
+            <div>(C) 2026 MEDPULSE_AI.</div>
+            <div>END_OF_REPORT</div>
+        </footer>
+    </div>
+
+    <style>
+        @keyframes rotateShape {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script src="script.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const reportId = urlParams.get('id');
+
+        async function loadReport() {
+            try {
+                const response = await fetch(`http://127.0.0.1:8000/reports/${reportId}`);
+
+                if (!response.ok) {
+                    throw new Error('فشل في تحميل التقرير');
+                }
+
+                const report = await response.json();
+
+                document.getElementById('reportDate').innerHTML = 
+                    `GENERATED: <span style="color: var(--text-primary);">${new Date(report.generated_at).toLocaleDateString('ar-SA')}</span>`;
+
+                const contentDiv = document.getElementById('reportContent');
+                contentDiv.innerHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <div class="report-box">
+                            <h3 class="mono-data" style="color: var(--text-accent); margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem; display: block;">> SUMMARY / ملخص صحي</h3>
+                            <p style="color: var(--text-primary); font-size: 1.1rem; line-height: 1.8;">${report.health_summary}</p>
+                        </div>
+                        
+                        <div class="report-box">
+                            <h3 class="mono-data" style="color: var(--text-accent); margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem; display: block;">> DETAILED_ANALYSIS / التحليل المفصل</h3>
+                            <p style="color: var(--text-muted); line-height: 1.8;">${report.detailed_analysis}</p>
+                        </div>
+                        
+                        <div class="report-box">
+                            <h3 class="mono-data" style="color: var(--text-accent); margin-bottom: 1rem; border-bottom: 1px solid #333; padding-bottom: 0.5rem; display: block;">> RECOVERY_PLAN / خطة التعافي</h3>
+                            <p style="color: var(--text-muted); line-height: 1.8;">${report.recovery_plan}</p>
+                        </div>
+                        
+                        <div class="report-box" style="border-color: var(--text-accent); background: rgba(204,255,0,0.02);">
+                            <h3 class="mono-data" style="color: var(--text-accent); margin-bottom: 1rem; border-bottom: 1px solid var(--text-accent); padding-bottom: 0.5rem; display: block;">> ACTION_ITEMS / الخطوات التالية</h3>
+                            <p style="color: var(--text-primary); font-weight: bold; line-height: 1.8;">${report.conclusion_next_steps}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 4rem; display: flex; justify-content: flex-end; gap: 1rem; border-top: 1px solid #333; padding-top: 2rem;">
+                        <a href="dashboard.html" class="brutal-btn" style="border-color: var(--text-muted); color: var(--text-muted);">
+                            > EXIT
+                        </a>
+                        <button onclick="window.print()" class="brutal-btn">
+                            > PRINT_RECORD
+                        </button>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error loading report:', error);
+                document.getElementById('reportContent').innerHTML = `
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1;">
+                        <h2 class="glitch-text" data-text="ERR_404" style="font-family: var(--font-display); color: #ff3333; font-size: 3rem;">ERR_404</h2>
+                        <p class="mono-data" style="color: #ff3333; margin-top: 1rem; font-size: 1rem;">> FILE_NOT_FOUND أو فشل في التحميل.</p>
+                        <a href="dashboard.html" class="brutal-btn" style="margin-top: 2rem;">> RETURN</a>
+                    </div>
+                `;
+            }
+        }
+
+        loadReport();
+    </script>
+</body>
+</html>

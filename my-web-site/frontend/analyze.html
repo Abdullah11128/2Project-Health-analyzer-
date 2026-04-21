@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedPulse AI - التحليل الطبي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <div class="container" style="max-width: 1200px;">
+        <header class="sys-header reveal-stagger delay-1">
+            <div>
+                <a href="dashboard.html" style="text-decoration: none;">&lt; RETURN_TO_DASHBOARD</a>
+            </div>
+            <div>[ ANALYSIS_MODULE ]</div>
+            <div>USER: ADMIN</div>
+        </header>
+
+        <main class="reveal-stagger delay-2" style="flex-grow: 1;">
+            <div style="border-bottom: 2px solid var(--text-accent); padding-bottom: 1rem; margin-bottom: 3rem;">
+                <h1 class="title-display glitch-text" data-text="DATA_INPUT" style="font-size: 2.5rem; margin-bottom: 0;">DATA_INPUT</h1>
+                <p class="mono-data" style="color: var(--text-muted);">> REQUIRED: PATIENT_DATA & METRICS</p>
+            </div>
+
+            <form id="analysisForm" class="brutal-form" style="max-width: 100%; display: grid; gap: 4rem;">
+                <!-- Patient Information -->
+                <fieldset style="border: 1px solid #333; padding: 2rem; position: relative;">
+                    <legend class="mono-data" style="padding: 0 1rem; color: var(--text-accent);">> IDENTIFICATION_DATA / معلومات المريض</legend>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <div class="form-group">
+                            <label for="patientName">> NAME</label>
+                            <input type="text" id="patientName" name="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientId">> ID_NUMBER</label>
+                            <input type="text" id="patientId" name="patientId" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAge">> AGE</label>
+                            <input type="number" id="patientAge" name="patientAge" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientGender">> GENDER</label>
+                            <select id="patientGender" name="patientGender" required style="background-color: var(--bg-color);">
+                                <option value="">[ SELECT ]</option>
+                                <option value="ذكر">ذكر</option>
+                                <option value="أنثى">أنثى</option>
+                                <option value="آخر">آخر</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="examinationDate">> EXAM_DATE</label>
+                            <input type="date" id="examinationDate" name="examinationDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateOfBirth">> DOB</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Vital Signs -->
+                <fieldset style="border: 1px solid #333; padding: 2rem; position: relative;">
+                    <legend class="mono-data" style="padding: 0 1rem; color: var(--text-accent);">> VITAL_SIGNS / العلامات الحيوية</legend>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                        <div class="form-group">
+                            <label for="bloodPressure">> BP (e.g. 120/80)</label>
+                            <input type="text" id="bloodPressure" name="bloodPressure" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="heartRate">> HR (BPM)</label>
+                            <input type="number" id="heartRate" name="heartRate" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="respiratoryRate">> RR (BPM)</label>
+                            <input type="number" id="respiratoryRate" name="respiratoryRate" required min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="temperature">> TEMP (°C)</label>
+                            <input type="number" id="temperature" name="temperature" required step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="oxygenSaturation">> SPO2 (%)</label>
+                            <input type="number" id="oxygenSaturation" name="oxygenSaturation" required min="0" max="100">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- File Upload -->
+                <fieldset style="border: 1px solid #333; padding: 2rem; position: relative;">
+                    <legend class="mono-data" style="padding: 0 1rem; color: var(--text-accent);">> FILE_UPLOAD / تحميل التقارير الطبية</legend>
+                    <div class="file-upload-box" style="margin-top: 1rem;" onclick="document.getElementById('medicalFiles').click()">
+                        <p class="mono-data" style="margin-bottom: 1rem; font-size: 1.2rem;">[ DROP_FILES_OR_CLICK ]</p>
+                        <p class="mono-data" id="fileLabel" style="color: var(--text-accent);">> 0 FILES SELECTED</p>
+                        <input type="file" id="medicalFiles" name="medicalFiles" multiple accept=".pdf,.jpg,.jpeg,.png" class="hidden">
+                    </div>
+                </fieldset>
+
+                <!-- Medical History -->
+                <fieldset style="border: 1px solid #333; padding: 2rem; position: relative;">
+                    <legend class="mono-data" style="padding: 0 1rem; color: var(--text-accent);">> MEDICAL_HISTORY / التاريخ المرضي</legend>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
+                        <div class="form-group">
+                            <label for="pastConditions">> PAST_CONDITIONS</label>
+                            <textarea id="pastConditions" name="pastConditions" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="allergies">> ALLERGIES</label>
+                            <textarea id="allergies" name="allergies" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="currentMedications">> CURRENT_MEDICATIONS</label>
+                            <textarea id="currentMedications" name="currentMedications" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="familyHistory">> FAMILY_HISTORY</label>
+                            <textarea id="familyHistory" name="familyHistory" rows="3"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Submit Button -->
+                <div style="display: flex; justify-content: flex-end; border-top: 1px solid #333; padding-top: 2rem; margin-bottom: 2rem;">
+                    <button type="submit" class="brutal-btn" id="submitButton" style="font-size: 1.2rem; padding: 1.5rem 3rem;">
+                        [ EXECUTE_ANALYSIS ]
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="sys-footer">
+            <div>(C) 2026 MEDPULSE_AI.</div>
+            <div>STATUS: STANDBY</div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const fileInput = document.getElementById('medicalFiles');
+        const fileLabel = document.getElementById('fileLabel');
+
+        fileInput.addEventListener('change', () => {
+            const count = fileInput.files.length;
+            fileLabel.textContent = `> ${count} FILES SELECTED`;
+        });
+
+        const form = document.getElementById('analysisForm');
+        const submitButton = document.getElementById('submitButton');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitButton.disabled = true;
+            const originalText = submitButton.innerText;
+            submitButton.innerText = '[ PROCESSING_DATA... ]';
+            
+            try {
+                const formData = new FormData(form);
+                
+                const reportData = {
+                    patient_name: formData.get('patientName'),
+                    patient_id: formData.get('patientId'),
+                    patient_age: parseInt(formData.get('patientAge')),
+                    patient_gender: formData.get('patientGender'),
+                    examination_date: formData.get('examinationDate'),
+                    date_of_birth: formData.get('dateOfBirth'),
+                    vital_signs: {
+                        blood_pressure: formData.get('bloodPressure'),
+                        heart_rate: parseInt(formData.get('heartRate')),
+                        respiratory_rate: parseInt(formData.get('respiratoryRate')),
+                        temperature: parseFloat(formData.get('temperature')),
+                        oxygen_saturation: parseInt(formData.get('oxygenSaturation'))
+                    },
+                    lab_results: [
+                        { name: "نتائج الفحص المخبري", tests: [] }
+                    ],
+                    medical_history: {
+                        past_conditions: formData.get('pastConditions'),
+                        allergies: formData.get('allergies'),
+                        current_medications: formData.get('currentMedications'),
+                        family_history: formData.get('familyHistory')
+                    },
+                    risk_assessment: {
+                        overall_level: "متوسط",
+                        factors: []
+                    },
+                    lifestyle_recommendations: {
+                        nutrition: [],
+                        lifestyle: []
+                    },
+                    sports_metrics: null
+                };
+                
+                const response = await fetch('http://127.0.0.1:8000/upload-and-analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(reportData)
+                });
+                
+                if (!response.ok) throw new Error('فشل في التحليل');
+                
+                const result = await response.json();
+                localStorage.setItem('lastReportId', result.id);
+                window.location.href = `report.html?id=${result.id}`;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('> ERROR: حدث خطأ أثناء التحليل. يرجى المحاولة مرة أخرى.');
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerText = originalText;
+            }
+        });
+    </script>
+</body>
+</html>
